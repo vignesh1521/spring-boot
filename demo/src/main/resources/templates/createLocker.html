@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title th:text="${mode == 'edit'} ? 'Edit Locker' : 'Create Locker'"></title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="min-h-screen w-screen bg-[linear-gradient(45deg,#3b82f6,#ec4899)] bg-no-repeat flex items-center justify-start overflow-auto flex-col gap-6 p-6">
+    <!-- Tabbed Navigation -->
+    <nav class="w-full border-b  shadow-md border-gray-200 bg-gray-50">
+        <div class=" mx-auto px-4">
+            <div class="flex justify-center space-x-8">
+                <a th:href="@{/api/locker/form}"
+                    th:class="${mode!='edit'} ? 'py-4 text-sm font-medium text-blue-600 border-b-2 border-blue-600 hover:text-blue-800' : 'py-4 text-sm font-medium text-gray-600 border-b-2 border-transparent hover:text-gray-800 hover:border-gray-300'" >
+                    Create Locker
+                </a>
+                <a th:href="@{/api/locker}"
+                    class="py-4 text-sm font-medium text-gray-600 border-b-2 border-transparent hover:text-gray-800 hover:border-gray-300">
+                    View Lockers
+                </a>
+
+                <div th:if="${mode=='edit'}"
+                    class="py-4 text-sm font-medium text-blue-600 border-b-2 border-blue-600 hover:text-blue-800">
+                    Edit Locker
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Card Container -->
+    <div class="w-full max-w-md bg-white shadow-xl rounded-2xl p-8">
+
+        <!-- Title -->
+        <h2 class="text-2xl font-bold text-indigo-600 text-center mb-6"
+            th:text="${mode == 'edit'} ? 'Edit Locker' : 'Create Locker'"></h2>
+
+        <!-- Form -->
+        <form th:action="@{/api/locker/add}" th:method="post" th:object="${obj}" class="space-y-4">
+
+            <div th:if="${obj.id}">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Locker ID</label>
+                <input type="text" th:field="*{id}"
+                    class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-gray-200"
+                    placeholder="Enter locker number" disabled>
+            </div>
+            <input type="hidden" th:field="*{id}"
+                class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-gray-200"
+                placeholder="Enter locker number">
+
+
+            <!-- Locker Number -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Locker Number</label>
+                <input type="text" th:field="*{lockerNumber}"
+                    class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    placeholder="Enter locker number" required>
+            </div>
+
+            <!-- Customer Name -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Customer Name</label>
+                <input type="text" th:field="*{customerName}"
+                    class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    placeholder="Enter customer name">
+            </div>
+
+            <!-- Locker Size -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Locker Size</label>
+                <input type="text" th:field="*{lockerSize}"
+                    class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    placeholder="Enter locker size" th:value="*{lockeSize}">
+            </div>
+
+            <!-- Annual Rent -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Annual Rent</label>
+                <input type="number" th:field="*{annualRent}"
+                    class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    placeholder="Enter rent">
+            </div>
+
+            <!-- Allocation Date -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Allocation Date</label>
+                <input type="date" th:field="*{allocationDate}"
+                    class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            </div>
+
+            <!-- Expiry Date -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Expiry Date</label>
+                <input type="date" th:field="*{expiryDate}"
+                    class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            </div>
+
+            <!-- Status -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                <select th:field="*{status}"
+                    class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    <option value="">Select Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <!-- Submit -->
+            <div>
+                <button type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg shadow-md transition"
+                    th:text="${mode == 'edit'} ? 'Edit Locker' : 'Create Locker'">
+
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
