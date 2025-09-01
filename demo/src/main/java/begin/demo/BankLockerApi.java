@@ -21,7 +21,6 @@ public class BankLockerApi {
     @GetMapping({ "/locker", "/locker/" })
     public String ShowLockers(Model model, @RequestParam(required = false) String status,
             @RequestParam(required = false) String customerName) {
-
         model.addAttribute("lockers", service.getFilteredLockers(status, customerName));
         return "displayLockers";
     }

@@ -27,7 +27,6 @@ public class BankLockerService {
     }
 
     public List<BankLocker> getFilteredLockers(String status, String customerName) {
-        System.out.println(status.isBlank() + " " + customerName.isBlank());
         if (status != null && !status.isBlank() && customerName != null && !customerName.isBlank()) {
             return remote.findByStatusAndCustomerNameContaining(status, customerName);
         } else if (status != null && !status.isBlank()) {

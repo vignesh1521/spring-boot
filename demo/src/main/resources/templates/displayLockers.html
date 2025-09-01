@@ -31,7 +31,7 @@
                 Locker with ID <span class="font-bold" th:text="${msg}"></span> was deleted
             </div>
         </div>
-        <div>
+        <div> 
             <form th:action="@{/api/locker}" th:method="get">
                 <div class="mb-4">
                     <label class="block text-md font-medium text-gray-700 mb-1">Filter</label>
@@ -41,10 +41,10 @@
                         <option value="" th:selected="${param.status == null or param.status[0] == ''}">
                             Select Status
                         </option>
-                        <option value="active" th:selected="${param.status[0] == 'active'}">
+                        <option value="active" th:selected="${param.status != null and param.status[0] == 'active'}">
                             Active
                         </option>
-                        <option value="inactive" th:selected="${param.status[0] == 'inactive'}">
+                        <option value="inactive" th:selected="${param.status != null and param.status[0] == 'inactive'}">
                             Inactive
                         </option>
                     </select>
